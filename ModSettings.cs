@@ -1271,6 +1271,19 @@ namespace MonstrumExtendedSettingsMod
                         fogColour = fogColourRSetting.userValue + "," + fogColourGSetting.userValue + "," + fogColourBSetting.userValue;
                     }
 
+                    //Ambient Lighting Settings
+                    MESMSettingRGB ambientColourRSetting = new MESMSettingRGB("Ambient Lighting Colour Red Component", "Sets the red component of the ambient lighting colour", -1, false, false, -1, 255);
+                    MESMSettingRGB ambientColourGSetting = new MESMSettingRGB("Ambient Lighting Colour Green Component", "Sets the green component of the ambient lighting colour", -1, false, true, -1, 255);
+                    MESMSettingRGB ambientColourBSetting = new MESMSettingRGB("Ambient Lighting Colour Blue Component", "Sets the blue component of the ambient lighting colour", -1, false, true, -1, 255);
+                    if (ambientColourRSetting.userValue == -1 || ambientColourGSetting.userValue == -1 || ambientColourBSetting.userValue == -1)
+                    {
+                        ambientColour = "Default";
+                    }
+                    else
+                    {
+                        ambientColour = ambientColourRSetting.userValue + "," + ambientColourGSetting.userValue + "," + ambientColourBSetting.userValue;
+                    }
+
 
                     // Read Utility Settings
                     modSettingsErrorString = "Utility";
@@ -1727,6 +1740,12 @@ namespace MonstrumExtendedSettingsMod
                     }
                 }
 
+                //Jelly ambient lighting 2
+                if (UseCustomColour(ModSettings.ambientColour))
+                {
+                    RenderSettings.ambientLight = ConvertColourStringToColour(ModSettings.ambientColour);
+                }
+
                 if (foggyShip)
                 {
                     // Default Variables: GlobalFog variables: CAMERA_NEAR = 0.03 | CAMERA_FAR = 50 | startDistance = 9 | height = 0 | heightScale = 100 | globalFogColor = RGBA(0.048, 0.059, 0.057, 1.000)
@@ -1793,6 +1812,10 @@ namespace MonstrumExtendedSettingsMod
                 if (useSmokeMonster)
                 {
                     //SmokeMonster.SmokeMonsterAfterGenerationInitialisation();
+                }
+                if (useWretch)
+                {
+                    WretchMode.WretchModeAfterGenerationInitialisation();
                 }
 
                 if (debugMode)
@@ -3641,8 +3664,10 @@ namespace MonstrumExtendedSettingsMod
             public static int numberOfHunters;
             public static int numberOfFiends;
             public static int numberOfSparkies;
+            public static int numberOfWretches;
             public static int numberOfSmokeMonsters;
             public static bool useSparky;
+            public static bool useWretch;
             public static bool customSparkyMusic; // Custom Sparky music.
             public static bool customSparkyModel; // New Sparky with working model but gameplay bugs from animations.
             // public static bool sparkyDebugLight; // Debug Light for Sparky with custom model.
@@ -3733,6 +3758,11 @@ namespace MonstrumExtendedSettingsMod
             public static float sparkyElectricTrapBaseLifeTime;
             public static float maxTrapLifeTimeIncreaseFromSparkyBuff;
 
+            // Wretch Settings Variables
+            public static float wretchLeapMinimumDistanceToPlayer;
+            public static float wretchLeapMaximumDistanceToPlayer;
+            public static float wretchLeapSpeed;
+
 
             // Gamemode Settings Variables
             public static bool enableMultiplayer;
@@ -3783,6 +3813,7 @@ namespace MonstrumExtendedSettingsMod
             public static float fogFarDistance;
             public static float fogDensity;
             public static string fogColour;
+            public static string ambientColour;
             public static bool monsterVisionAffectedByFog;
             public static bool foggyShipAlternativeMode;
             public static bool smokyShip;
@@ -3994,7 +4025,7 @@ namespace MonstrumExtendedSettingsMod
             public static bool showingPriorityText = false;
 
             // Readonly Reference Variables
-            public static readonly string[] monsterNames = new string[] { "Brute", "Hunter", "Fiend", "Sparky", "SparkyBrute" }; // SparkyBrute is only there for the death screens.
+            public static readonly string[] monsterNames = new string[] { "Brute", "Hunter", "Fiend", "Sparky", "SparkyBrute", "Wretch" }; // SparkyBrute is only there for the death screens.
             public static readonly string[] spawnableMonsters = new string[] { "Brute", "Hunter", "Fiend" };
         }
 
