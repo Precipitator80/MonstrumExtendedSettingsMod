@@ -1280,6 +1280,19 @@ namespace MonstrumExtendedSettingsMod
                         fogColour = fogColourRSetting.userValue + "," + fogColourGSetting.userValue + "," + fogColourBSetting.userValue;
                     }
 
+                    //Ambient Lighting Settings
+                    MESMSettingRGB ambientColourRSetting = new MESMSettingRGB("Ambient Lighting Colour Red Component", "Sets the red component of the ambient lighting colour", -1, false, false, -1, 255);
+                    MESMSettingRGB ambientColourGSetting = new MESMSettingRGB("Ambient Lighting Colour Green Component", "Sets the green component of the ambient lighting colour", -1, false, true, -1, 255);
+                    MESMSettingRGB ambientColourBSetting = new MESMSettingRGB("Ambient Lighting Colour Blue Component", "Sets the blue component of the ambient lighting colour", -1, false, true, -1, 255);
+                    if (ambientColourRSetting.userValue == -1 || ambientColourGSetting.userValue == -1 || ambientColourBSetting.userValue == -1)
+                    {
+                        ambientColour = "Default";
+                    }
+                    else
+                    {
+                        ambientColour = ambientColourRSetting.userValue + "," + ambientColourGSetting.userValue + "," + ambientColourBSetting.userValue;
+                    }
+
 
                     // Read Utility Settings
                     modSettingsErrorString = "Utility";
@@ -1734,6 +1747,12 @@ namespace MonstrumExtendedSettingsMod
                             }
                         }
                     }
+                }
+
+                //Jelly ambient lighting 2
+                if (UseCustomColour(ModSettings.ambientColour))
+                {
+                    RenderSettings.ambientLight = ConvertColourStringToColour(ModSettings.ambientColour);
                 }
 
                 if (foggyShip)
@@ -3814,6 +3833,7 @@ namespace MonstrumExtendedSettingsMod
             public static float fogFarDistance;
             public static float fogDensity;
             public static string fogColour;
+            public static string ambientColour;
             public static bool monsterVisionAffectedByFog;
             public static bool foggyShipAlternativeMode;
             public static bool smokyShip;
