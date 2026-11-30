@@ -1812,11 +1812,6 @@ namespace MonstrumExtendedSettingsMod
                 if (useSmokeMonster)
                 {
                     //SmokeMonster.SmokeMonsterAfterGenerationInitialisation();
-                }
-                if (useWretch)
-                {
-                    WretchMode.WretchModeAfterGenerationInitialisation();
-                }
 
                 if (debugMode)
                 {
@@ -3664,10 +3659,8 @@ namespace MonstrumExtendedSettingsMod
             public static int numberOfHunters;
             public static int numberOfFiends;
             public static int numberOfSparkies;
-            public static int numberOfWretches;
             public static int numberOfSmokeMonsters;
             public static bool useSparky;
-            public static bool useWretch;
             public static bool customSparkyMusic; // Custom Sparky music.
             public static bool customSparkyModel; // New Sparky with working model but gameplay bugs from animations.
             // public static bool sparkyDebugLight; // Debug Light for Sparky with custom model.
@@ -3757,13 +3750,6 @@ namespace MonstrumExtendedSettingsMod
             public static float maxTrapScaleMultiplierIncreaseFromSparkyBuff;
             public static float sparkyElectricTrapBaseLifeTime;
             public static float maxTrapLifeTimeIncreaseFromSparkyBuff;
-
-            // Wretch Settings Variables
-            public static float wretchLeapMinimumDistanceToPlayer;
-            public static float wretchLeapMaximumDistanceToPlayer;
-            public static float wretchLeapSpeed;
-
-
             // Gamemode Settings Variables
             public static bool enableMultiplayer;
             private static int numberOfPlayers;
@@ -4025,7 +4011,7 @@ namespace MonstrumExtendedSettingsMod
             public static bool showingPriorityText = false;
 
             // Readonly Reference Variables
-            public static readonly string[] monsterNames = new string[] { "Brute", "Hunter", "Fiend", "Sparky", "SparkyBrute", "Wretch" }; // SparkyBrute is only there for the death screens.
+            public static readonly string[] monsterNames = new string[] { "Brute", "Hunter", "Fiend", "Sparky", "SparkyBrute" }; // SparkyBrute is only there for the death screens.
             public static readonly string[] spawnableMonsters = new string[] { "Brute", "Hunter", "Fiend" };
         }
 
