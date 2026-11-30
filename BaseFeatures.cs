@@ -170,9 +170,6 @@ namespace MonstrumExtendedSettingsMod
                 // Walkie Talkie Fix
                 HookWalkieTalkie();
 
-                // WaterSkyBox Override
-                On.WaterSkyBox.Start += new On.WaterSkyBox.hook_Start(HookWaterSkybox);
-
                 // Monster Compass
                 On.CompassScript.Update += new On.CompassScript.hook_Update(HookCompassScriptUpdate);
 
@@ -2985,8 +2982,6 @@ namespace MonstrumExtendedSettingsMod
                 {
                     On.LevelGeneration.Awake += new On.LevelGeneration.hook_Awake(HookLevelGenerationAwake);
                 }
-                //Jelly custom environment lighting! No idea what hook would be best so I'm using this for now.
-
                 On.LevelGeneration.Begin += new On.LevelGeneration.hook_Begin(HookLevelGenerationBegin);
                 On.LevelGeneration.DoBreak += new On.LevelGeneration.hook_DoBreak(HookLevelGenerationDoBreak);
                 On.LevelGeneration.SpawnInitialRooms += new On.LevelGeneration.hook_SpawnInitialRooms(HookLevelGenerationSpawnInitialRooms);
@@ -6161,7 +6156,7 @@ namespace MonstrumExtendedSettingsMod
                     FSMState currentState = movementControl.monster.GetComponent<FSM>().Current;
                     FSMState.StateTypes stateType = currentState.typeofState;
                     float modifiedSpeed = ModSettings.monsterAnimationSpeedMultiplier;
-                    bool applyChaseBuff = stateType == FSMState.StateTypes.Chase && movementControl.AnimationSpeed > 95f && (ModSettings.applyChaseSpeedBuffToAllMonsters || (ModSettings.bruteChaseSpeedBuff && movementControl.monster.MonsterType == Monster.MonsterTypeEnum.Brute && !movementControl.monster.monsterType.Equals("Sparky") && !movementControl.monster.monsterType.Equals("Wretch")));
+                    bool applyChaseBuff = stateType == FSMState.StateTypes.Chase && movementControl.AnimationSpeed > 95f && (ModSettings.applyChaseSpeedBuffToAllMonsters || (ModSettings.bruteChaseSpeedBuff && movementControl.monster.MonsterType == Monster.MonsterTypeEnum.Brute && !movementControl.monster.monsterType.Equals("Sparky")));
                     if (applyChaseBuff)
                     {
                         modifiedSpeed *= ModSettings.bruteChaseSpeedBuffMultiplier;
@@ -6180,7 +6175,7 @@ namespace MonstrumExtendedSettingsMod
                         }
                     }
 
-                    if ((ModSettings.applyLongRangeWanderSpeedBuffToAllMonsters || (ModSettings.bruteLongRangeWanderSpeedBuff && movementControl.monster.MonsterType == Monster.MonsterTypeEnum.Brute && !movementControl.monster.monsterType.Equals("Sparky") && !movementControl.monster.monsterType.Equals("Wretch"))) && currentState.GetType() == typeof(MWanderState) && movementControl.monster.Patrol != null && movementControl.monster.Patrol.ShouldRun || (movementControl.monster.DistanceToPlayer > 40f && movementControl.monster.DistanceToGoal() > 20f))
+                    if ((ModSettings.applyLongRangeWanderSpeedBuffToAllMonsters || (ModSettings.bruteLongRangeWanderSpeedBuff && movementControl.monster.MonsterType == Monster.MonsterTypeEnum.Brute && !movementControl.monster.monsterType.Equals("Sparky"))) && currentState.GetType() == typeof(MWanderState) && movementControl.monster.Patrol != null && movementControl.monster.Patrol.ShouldRun || (movementControl.monster.DistanceToPlayer > 40f && movementControl.monster.DistanceToGoal() > 20f))
                     {
                         modifiedSpeed *= ModSettings.bruteLongRangeWanderSpeedBuffMultiplier;
                     }
@@ -6489,7 +6484,6 @@ namespace MonstrumExtendedSettingsMod
             private static void HookPauseMenuTogglePause(On.PauseMenu.orig_TogglePause orig, PauseMenu pauseMenu)
             {
                 pauseMenu.objects = UnityEngine.Object.FindObjectsOfType(typeof(GameObject));
-                Debug.Log("Skybox is currently " + RenderSettings.skybox.name); // jelly skybox debug
                 if ((!ModSettings.noTimeFreezeInPauseMenu && !pauseMenu.pause) || (ModSettings.noTimeFreezeInPauseMenu && !pausedWithoutTimeFreeze))
                 {
                     pauseMenu.pausedSources.Clear();
@@ -8715,37 +8709,6 @@ namespace MonstrumExtendedSettingsMod
                             walkieTalkie.receiveLED.On = false;
                             walkieTalkie.OnEndReceive();
                         }
-                    }
-                }
-            }
-            /*----------------------------------------------------------------------------------------------------*/
-            // @WaterSkybox
-
-            private static void HookWaterSkybox(On.WaterSkyBox.orig_Start orig, WaterSkyBox waterSkyBox)
-            {
-                //Jelly Skyboxes
-                UnityEngine.Object[] skyboxAssetBundleObjects = Utilities.LoadAssetBundle("skyboxes");
-
-                foreach (UnityEngine.Object skyboxObject in skyboxAssetBundleObjects)
-                {
-                    Debug.Log("Skybox object from asset bundle is called " + skyboxObject.name + " and has type " + skyboxObject.GetType());
-
-                    try
-                    {
-                        if (skyboxObject.GetType() == typeof(Material))
-                        {
-                            RenderSettings.skybox = (Material)skyboxObject;
-                            waterSkyBox.originalMaterial = (Material)skyboxObject;
-                            Debug.Log("Skybox set to " + RenderSettings.skybox.name);
-                        }
-                        else
-                        {
-                            Debug.Log(skyboxObject.name + " was not material!");
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        Debug.Log("Error while loading Skybox object:\n" + e.ToString());
                     }
                 }
             }

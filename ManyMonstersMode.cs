@@ -3370,10 +3370,6 @@ namespace MonstrumExtendedSettingsMod
                     {
                         globalMusic.monsterType = "Brute"; // Make sure music plays for Sparky.
                     }
-                    if (globalMusic.monsterType.Equals("Wretch") && WretchMode.wretchAudioClips == null)
-                    {
-                        globalMusic.monsterType = "Brute"; // Make sure music plays for Wretch.
-                    }
                     globalMusic.CheckMusicState();
                     globalMusic.SwitchSources();
                     globalMusic.CheckForCooldown();
@@ -3844,10 +3840,6 @@ namespace MonstrumExtendedSettingsMod
                             else if (i < ModSettings.numberOfRandomMonsters + ModSettings.numberOfBrutes + ModSettings.numberOfHunters + ModSettings.numberOfFiends + ModSettings.numberOfSparkies + ModSettings.numberOfSmokeMonsters)
                             {
                                 monsterList.Add(SmokeMonster.CreateSmokeMonster(monsterSelection));
-                            }
-                            else if (i < ModSettings.numberOfRandomMonsters + ModSettings.numberOfBrutes + ModSettings.numberOfHunters + ModSettings.numberOfFiends + ModSettings.numberOfSparkies + ModSettings.numberOfSmokeMonsters + ModSettings.numberOfWretchs)
-                            {
-                                monsterList.Add(Wretch.CreateWretch(monsterSelection).gameObject);
                             }
 
                             monsterListMonsterComponents.Add(monsterList[i].GetComponent<Monster>());
@@ -4753,19 +4745,6 @@ namespace MonstrumExtendedSettingsMod
                         }
                         else if (((MState)mIdleState).monster.GetAlertMeters.mSightAlert > 90f && (((MState)mIdleState).monster.PersistChase || ((MState)mIdleState).monster.IsPlayerLocationKnown))
                         {
-                            if (((MState)mIdleState).monster.monsterType.Equals("Sparky"))
-                            {
-                                ((MState)mIdleState).SendEvent("Lurk");
-                            }
-                            else if (((MState)mIdleState).monster.monsterType.Equals("Wretch"))
-                            {
-                                ((MState)mIdleState).SendEvent("Leap");
-                            }
-                            else
-                            {
-                                ((MState)mIdleState).SendEvent("Chase");
-                            }
-                            /*
                             if (!ModSettings.useSparky)
                             {
                                 ((MState)mIdleState).SendEvent("Chase");
@@ -4781,7 +4760,6 @@ namespace MonstrumExtendedSettingsMod
                                     ((MState)mIdleState).SendEvent("Lurk");
                                 }
                             }
-                            */
                         }
                         else if (((MState)mIdleState).monster.ShouldSearchRoom && ((MState)mIdleState).monster.MoveControl.GetAniControl.InRoom && ((MState)mIdleState).monster.RoomDetect.CurrentRoom.ValidHidingSpots.Count > 0)
                         {
@@ -6434,18 +6412,14 @@ namespace MonstrumExtendedSettingsMod
                     }
                     else
                     {
-                        if (((MState)mSearchingState).monster.monsterType.Equals("Sparky"))
-                            {
-                                ((MState)mSearchingState).SendEvent("Lurk");
-                            }
-                            else if (((MState)mSearchingState).monster.monsterType.Equals("Wretch"))
-                            {
-                                ((MState)mSearchingState).SendEvent("Leap");
-                            }
-                            else
-                            {
-                                ((MState)mSearchingState).SendEvent("PlayerFound");
-                            }
+                        if (!((MState)mSearchingState).monster.monsterType.Equals("Sparky"))
+                        {
+                            ((MState)mSearchingState).SendEvent("PlayerFound");
+                        }
+                        else
+                        {
+                            ((MState)mSearchingState).SendEvent("Lurk");
+                        }
                     }
                 }
                 else if (((MState)mSearchingState).monster.IsMonsterDestroying)

@@ -1,4 +1,4 @@
-// ~Beginning Of File
+﻿// ~Beginning Of File
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -572,7 +572,6 @@ namespace MonstrumExtendedSettingsMod
                     numberOfHunters = new MESMSetting<int>("Number of Hunters", "The number of Hunters to spawn", 0, true, true).userValue;
                     numberOfFiends = new MESMSetting<int>("Number of Fiends", "The number of Fiends to spawn", 0, true, true).userValue;
                     MESMSetting<int> numberOfSparkiesMESM = new MESMSetting<int>("Number of Sparkies", "The number of Sparkies to spawn. Requires the Add Sparky To The Game setting to be enabled", 0, true, true); // Create a MESMSetting first to allow for value verification.
-                    MESMSetting<int> numberOfWretchesMESM = new MESMSetting<int>("Number of Wretches", "The number of Wretches to spawn. Requires the Add Wretch To The Game setting to be enabled", 0, true, true);
                     //MESMSetting<int> numberOfSmokeMonstersMESM = new MESMSetting<int>("Number of Smoke Monsters", "The number of Smoke Monsters to spawn. Requires the Add Smoke Monster To The Game setting to be enabled", 0, true, true); // Create a MESMSetting first to allow for value verification.
                     // Use either of the below, not both.
                     useSparky = new MESMSetting<bool>("Add Sparky To The Game", "Adds an interpretation of the pre-alpha monster called Sparky to the game as a possible monster. Requires a restart to change", false).userValue; //AssignTrueBoolOnlyWhenFirstTimeReadingSettings(ref useSparky, Convert.ToBoolean(FindSetting("Add Sparky To The Game"))); // Not using this anymore
@@ -585,12 +584,6 @@ namespace MonstrumExtendedSettingsMod
                     customSparkyModel = new MESMSetting<bool>("Use Indev Sparky Model", "Uses a custom model for Sparky made by Naiden with placeholder animations. The monster will not function normally", false, false, true).userValue;
                     //sparkyDebugLight = new MESMSetting<bool>("Use Sparky Debug Light", "Gives Sparky a special secondary light when using the indev model that shows the location and direction of their vision component", false, false, true).userValue;
                     //sparkyDebugLightSmallerAngle = new MESMSetting<bool>("Smaller Debug Light Angle", "Makes the spot angle of the light smaller to make it easier to see exactly where the vision is positioned", false, false, true).userValue;
-                    useWretch = new MESMSetting<bool>("Add Wretch To The Game", "Adds the Wretch, an original monster inspired by REDACTED to the game. Requires a restart to change", false).userValue;
-                    if (!useWretch)
-                    {
-                        numberOfWretchesMESM.userValue = 0; // Force the number of Wretches to be 0 if useWretch is not true.
-                    }
-                    numberOfWretches = numberOfWretchesMESM.userValue;
 
                     useSmokeMonster = false; //new MESMSetting<bool>("Add Smoke Monster To The Game", "Adds a Fiend-like monster to the game that prefers using mysterious smoke to take out the player to direct confrontation. Requires a restart to change", false).userValue;
                     /*
@@ -600,7 +593,7 @@ namespace MonstrumExtendedSettingsMod
                     }
                     */
                     numberOfSmokeMonsters = 0;//numberOfSmokeMonstersMESM.userValue;
-                    numberOfMonsters = numberOfRandomMonsters + numberOfBrutes + numberOfHunters + numberOfFiends + numberOfSparkies + numberOfWretches;
+                    numberOfMonsters = numberOfRandomMonsters + numberOfBrutes + numberOfHunters + numberOfFiends + numberOfSparkies;
                     disableRandomBrute = new MESMSetting<bool>("Disable Random Brute", "Stops Brute from being selected as a random monster", false).userValue;
                     disableRandomHunter = new MESMSetting<bool>("Disable Random Hunter", "Stops Hunter from being selected as a random monster", false, false, true).userValue;
                     disableRandomFiend = new MESMSetting<bool>("Disable Random Fiend", "Stops Fiend from being selected as a random monster", false, false, true).userValue;
@@ -841,12 +834,6 @@ namespace MonstrumExtendedSettingsMod
                                 break;
                             }
                     }
-
-                    //Wretch Settings
-                    wretchLeapMinimumDistanceToPlayer = new MESMSetting<float>("Wretch Minimum Leap Distance", "Sets the minimum range the Wretch needs to be away from the player to leap. Each single corridor piece is 2 metres wide", 8f, true, false).userValue;
-                    wretchLeapMaximumDistanceToPlayer = new MESMSetting<float>("Wretch Maximum Leap Distance", "Sets the maximum range the Wretch can be away from the player to leap. Each single corridor piece is 2 metres wide", 20f, true, false).userValue;
-
-                    wretchLeapSpeed = new MESMSetting<float>("Wretch Leap Speed", "Sets the speed at which the Wretch leaps in metres per second", 4f, true, false).userValue;
 
 
                     // Read Gamemode Settings Variables
@@ -1291,19 +1278,6 @@ namespace MonstrumExtendedSettingsMod
                     else
                     {
                         fogColour = fogColourRSetting.userValue + "," + fogColourGSetting.userValue + "," + fogColourBSetting.userValue;
-                    }
-
-                    //Ambient Lighting Settings
-                    MESMSettingRGB ambientColourRSetting = new MESMSettingRGB("Ambient Lighting Colour Red Component", "Sets the red component of the ambient lighting colour", -1, false, false, -1, 255);
-                    MESMSettingRGB ambientColourGSetting = new MESMSettingRGB("Ambient Lighting Colour Green Component", "Sets the green component of the ambient lighting colour", -1, false, true, -1, 255);
-                    MESMSettingRGB ambientColourBSetting = new MESMSettingRGB("Ambient Lighting Colour Blue Component", "Sets the blue component of the ambient lighting colour", -1, false, true, -1, 255);
-                    if (ambientColourRSetting.userValue == -1 || ambientColourGSetting.userValue == -1 || ambientColourBSetting.userValue == -1)
-                    {
-                        ambientColour = "Default";
-                    }
-                    else
-                    {
-                        ambientColour = ambientColourRSetting.userValue + "," + ambientColourGSetting.userValue + "," + ambientColourBSetting.userValue;
                     }
 
 
@@ -1762,12 +1736,6 @@ namespace MonstrumExtendedSettingsMod
                     }
                 }
 
-                //Jelly ambient lighting 2
-                if (UseCustomColour(ModSettings.ambientColour))
-                {
-                    RenderSettings.ambientLight = ConvertColourStringToColour(ModSettings.ambientColour);
-                }
-
                 if (foggyShip)
                 {
                     // Default Variables: GlobalFog variables: CAMERA_NEAR = 0.03 | CAMERA_FAR = 50 | startDistance = 9 | height = 0 | heightScale = 100 | globalFogColor = RGBA(0.048, 0.059, 0.057, 1.000)
@@ -1834,10 +1802,6 @@ namespace MonstrumExtendedSettingsMod
                 if (useSmokeMonster)
                 {
                     //SmokeMonster.SmokeMonsterAfterGenerationInitialisation();
-                }
-                if (useWretch)
-                {
-                    WretchMode.WretchModeAfterGenerationInitialisation();
                 }
 
                 if (debugMode)
@@ -3708,10 +3672,8 @@ namespace MonstrumExtendedSettingsMod
             public static int numberOfHunters;
             public static int numberOfFiends;
             public static int numberOfSparkies;
-            public static int numberOfWretches;
             public static int numberOfSmokeMonsters;
             public static bool useSparky;
-            public static bool useWretch;
             public static bool customSparkyMusic; // Custom Sparky music.
             public static bool customSparkyModel; // New Sparky with working model but gameplay bugs from animations.
             // public static bool sparkyDebugLight; // Debug Light for Sparky with custom model.
@@ -3802,11 +3764,6 @@ namespace MonstrumExtendedSettingsMod
             public static float sparkyElectricTrapBaseLifeTime;
             public static float maxTrapLifeTimeIncreaseFromSparkyBuff;
 
-            // Wretch Settings Variables
-            public static float wretchLeapMinimumDistanceToPlayer;
-            public static float wretchLeapMaximumDistanceToPlayer;
-            public static float wretchLeapSpeed;
-
 
             // Gamemode Settings Variables
             public static bool enableMultiplayer;
@@ -3857,7 +3814,6 @@ namespace MonstrumExtendedSettingsMod
             public static float fogFarDistance;
             public static float fogDensity;
             public static string fogColour;
-            public static string ambientColour;
             public static bool monsterVisionAffectedByFog;
             public static bool foggyShipAlternativeMode;
             public static bool smokyShip;
@@ -4069,7 +4025,7 @@ namespace MonstrumExtendedSettingsMod
             public static bool showingPriorityText = false;
 
             // Readonly Reference Variables
-            public static readonly string[] monsterNames = new string[] { "Brute", "Hunter", "Fiend", "Sparky", "SparkyBrute", "Wretch" }; // SparkyBrute is only there for the death screens.
+            public static readonly string[] monsterNames = new string[] { "Brute", "Hunter", "Fiend", "Sparky", "SparkyBrute" }; // SparkyBrute is only there for the death screens.
             public static readonly string[] spawnableMonsters = new string[] { "Brute", "Hunter", "Fiend" };
         }
 
