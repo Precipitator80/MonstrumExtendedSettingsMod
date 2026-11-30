@@ -170,6 +170,9 @@ namespace MonstrumExtendedSettingsMod
                 // Walkie Talkie Fix
                 HookWalkieTalkie();
 
+                // Custom Skyboxes
+                On.WaterSkyBox.Start += new On.WaterSkyBox.hook_Start(HookWaterSkyboxStart);
+
                 // Monster Compass
                 On.CompassScript.Update += new On.CompassScript.hook_Update(HookCompassScriptUpdate);
 
@@ -8709,6 +8712,28 @@ namespace MonstrumExtendedSettingsMod
                             walkieTalkie.receiveLED.On = false;
                             walkieTalkie.OnEndReceive();
                         }
+                    }
+                }
+            }
+            /*----------------------------------------------------------------------------------------------------*/
+            // @WaterSkybox
+
+            private static void HookWaterSkyboxStart(On.WaterSkyBox.orig_Start orig, WaterSkyBox waterSkyBox)
+            {
+                //Jelly Skyboxes
+                UnityEngine.Object[] skyboxAssetBundleObjects = Utilities.LoadAssetBundle("skyboxes");
+
+                foreach (UnityEngine.Object skyboxObject in skyboxAssetBundleObjects)
+                {
+                    Debug.Log("Skybox object from asset bundle is called " + skyboxObject.name + " and has type " + skyboxObject.GetType());
+
+                    try
+                    {
+
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.Log("Error while loading Skybox object:\n" + e.ToString());
                     }
                 }
             }
