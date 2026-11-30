@@ -75,10 +75,6 @@ namespace MonstrumExtendedSettingsMod
                 {
                     SparkyMode.InitialiseSparkyMode();
                 }
-                if (ModSettings.useWretch)
-                {
-                    WretchMode.InitialiseWretchMode();
-                }
                 if (ModSettings.useSmokeMonster)
                 {
                     SmokeMonster.InitialiseSmokeMonster();

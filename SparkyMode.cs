@@ -411,7 +411,7 @@ namespace MonstrumExtendedSettingsMod
                     On.MovementControl.LerpRotate += new On.MovementControl.hook_LerpRotate(HookMovementControlLerpRotate);
                 }
                 */
-                On.MWanderState.StateChanges += new On.MWanderState.hook_StateChanges(HookMWanderStateStateChanges); // Needs moving to custom monsters mode.
+                On.MWanderState.StateChanges += new On.MWanderState.hook_StateChanges(HookMWanderStateStateChanges);
                 On.ToggleRoomLightSwitch.OnHandGrab += new On.ToggleRoomLightSwitch.hook_OnHandGrab(HookToggleRoomLightSwitchOnHandGrab);
                 //On.WeightedSelection.Choose += new On.WeightedSelection.hook_Choose(HookWeightedSelectionChoose); // Moved to original LevelGeneration.Awake Code.
             }
@@ -574,7 +574,7 @@ namespace MonstrumExtendedSettingsMod
             /*----------------------------------------------------------------------------------------------------*/
             // @MWanderState
 
-            private static void HookMWanderStateStateChanges(On.MWanderState.orig_StateChanges orig, MWanderState mWanderState) // Needs moving to custom monsters mode.
+            private static void HookMWanderStateStateChanges(On.MWanderState.orig_StateChanges orig, MWanderState mWanderState)
             {
                 if (((MState)mWanderState).monster.SubEventBeenStarted())
                 {
@@ -602,17 +602,13 @@ namespace MonstrumExtendedSettingsMod
                 }
                 else if (((MState)mWanderState).monster.GetAlertMeters.mSightAlert > 99f && ((MState)mWanderState).monster.IsPlayerLocationKnown)
                 {
-                    if (((MState)mWanderState).monster.monsterType.Equals("Sparky"))
+                    if (!((MState)mWanderState).monster.monsterType.Equals("Sparky"))
                     {
-                        ((MState)mWanderState).SendEvent("Lurk");
-                    }
-                    else if (((MState)mWanderState).monster.monsterType.Equals("Wretch"))
-                    {
-                        ((MState)mWanderState).SendEvent("Leap");
+                        ((MState)mWanderState).SendEvent("Chase");
                     }
                     else
                     {
-                        ((MState)mWanderState).SendEvent("Chase");
+                        ((MState)mWanderState).SendEvent("Lurk");
                     }
                 }
                 else if (((MState)mWanderState).monster.CanSensePlayerNear)
