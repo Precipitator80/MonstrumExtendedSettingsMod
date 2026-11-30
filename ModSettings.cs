@@ -1812,6 +1812,7 @@ namespace MonstrumExtendedSettingsMod
                 if (useSmokeMonster)
                 {
                     //SmokeMonster.SmokeMonsterAfterGenerationInitialisation();
+                }
 
                 if (debugMode)
                 {
