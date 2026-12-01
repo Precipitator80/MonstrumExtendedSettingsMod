@@ -1293,6 +1293,32 @@ namespace MonstrumExtendedSettingsMod
                         ambientColour = ambientColourRSetting.userValue + "," + ambientColourGSetting.userValue + "," + ambientColourBSetting.userValue;
                     }
 
+                    //Custom Skybox Settings
+                    skyboxSelection = new MESMSettingMultipleChoice("Skybox Override", "Sets the skybox to an alternate skybox packaged with MESM", "Default", new string[] { "Default", "Cloudy Green", "Sunshine & Rainbows", "Dark Night" }).userValue;
+                    switch (ModSettings.skyboxSelection) 
+                    {
+                        case "Cloudy Green": 
+                        {
+                            selectedSkyboxName = "GreenSkyboxMaterial";
+                            break;
+                        }
+                        case "Sunshine & Rainbows":
+                        {
+                            selectedSkyboxName = "DaySkyboxMaterial";
+                            break;
+                        }
+                        case "Dark Night":
+                        {
+                            selectedSkyboxName = "SkyboxBase1Material";
+                            break;
+                        }
+                        default:
+                        {
+                            selectedSkyboxName = "Default";
+                            break;
+                        }
+                    }
+
 
                     // Read Utility Settings
                     modSettingsErrorString = "Utility";
@@ -3834,6 +3860,8 @@ namespace MonstrumExtendedSettingsMod
             public static float fogDensity;
             public static string fogColour;
             public static string ambientColour;
+            public static string skyboxSelection;
+            public static string selectedSkyboxName;
             public static bool monsterVisionAffectedByFog;
             public static bool foggyShipAlternativeMode;
             public static bool smokyShip;

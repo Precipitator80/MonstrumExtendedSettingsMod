@@ -8717,23 +8717,55 @@ namespace MonstrumExtendedSettingsMod
             }
             /*----------------------------------------------------------------------------------------------------*/
             // @WaterSkybox
+            public static List<Material> skyboxMaterials;
 
             private static void HookWaterSkyboxStart(On.WaterSkyBox.orig_Start orig, WaterSkyBox waterSkyBox)
             {
-                //Jelly Skyboxes
-                UnityEngine.Object[] skyboxAssetBundleObjects = Utilities.LoadAssetBundle("skyboxes");
-
-                foreach (UnityEngine.Object skyboxObject in skyboxAssetBundleObjects)
+                try
                 {
-                    Debug.Log("Skybox object from asset bundle is called " + skyboxObject.name + " and has type " + skyboxObject.GetType());
-
-                    try
+                    if (skyboxMaterials == null)
                     {
+                        UnityEngine.Object[] skyboxAssetBundleObjects = Utilities.LoadAssetBundle("skyboxes");
+                        try
+                        {
+                            foreach (UnityEngine.Object skyboxObject in skyboxAssetBundleObjects)
+                            {
+                                Debug.Log("Skybox object from asset bundle is called " + skyboxObject.name + " and has type " + skyboxObject.GetType());
 
+                                try
+                                {
+                                    if (skyboxMaterials == null)
+                                    {
+                                        skyboxMaterials = new List<Material>();
+                                    }
+                                    skyboxMaterials.Add((Material)skyboxObject);
+                                }
+                                catch (Exception e)
+                                {
+                                    Debug.Log("Error while loading Skybox object:\n" + e.ToString());
+                                }
+                            }
+                        }
+                        catch
+                        {
+                            Debug.Log("Error when trying to analyse objects from Skybox Asset Bundle");
+                        }
                     }
-                    catch (Exception e)
+                }
+                catch
+                {
+                    Debug.Log("Error assigning Skybox Asset Bundle");
+                }
+                if (ModSettings.selectedSkyboxName != "Default")
+                {
+                    foreach (Material skyboxMaterial in skyboxMaterials)
                     {
-                        Debug.Log("Error while loading Skybox object:\n" + e.ToString());
+                        if (skyboxMaterial.name == ModSettings.selectedSkyboxName)
+                        {
+                            waterSkyBox.originalMaterial = skyboxMaterial;
+                            RenderSettings.skybox = skyboxMaterial;
+                            Debug.Log("WaterSkybox set to " + skyboxMaterial.name);
+                        }
                     }
                 }
             }
