@@ -1292,6 +1292,7 @@ namespace MonstrumExtendedSettingsMod
                     {
                         ambientColour = ambientColourRSetting.userValue + "," + ambientColourGSetting.userValue + "," + ambientColourBSetting.userValue;
                     }
+                    ambientIntensityMultiplier = new MESMSetting<float>("Ambient Lighting Intensity Multiplier", "Multiplies the intensity of the ambient lighting", 1, false, true).userValue;
 
                     //Custom Skybox Settings
                     skyboxSelection = new MESMSettingMultipleChoice("Skybox Override", "Sets the skybox to an alternate skybox packaged with MESM", "Default", new string[] { "Default", "Cloudy Green", "Sunshine & Rainbows", "Dark Night" }).userValue;
@@ -1778,7 +1779,7 @@ namespace MonstrumExtendedSettingsMod
                 //Jelly ambient lighting 2
                 if (UseCustomColour(ModSettings.ambientColour))
                 {
-                    RenderSettings.ambientLight = ConvertColourStringToColour(ModSettings.ambientColour);
+                    RenderSettings.ambientLight = ConvertColourStringToColour(ModSettings.ambientColour) * ambientIntensityMultiplier;
                 }
 
                 if (foggyShip)
@@ -3860,6 +3861,7 @@ namespace MonstrumExtendedSettingsMod
             public static float fogDensity;
             public static string fogColour;
             public static string ambientColour;
+            public static float ambientIntensityMultiplier;
             public static string skyboxSelection;
             public static string selectedSkyboxName;
             public static bool monsterVisionAffectedByFog;
