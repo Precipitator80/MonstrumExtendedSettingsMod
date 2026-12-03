@@ -1283,7 +1283,7 @@ namespace MonstrumExtendedSettingsMod
                     {
                         ambientColour = ambientColourRSetting.userValue + "," + ambientColourGSetting.userValue + "," + ambientColourBSetting.userValue;
                     }
-
+                    ambientIntensityMultiplier = new MESMSetting<float>("Ambient Lighting Intensity Multiplier", "Multiplies the intensity of the ambient lighting", 1, false, true).userValue;
 
                     // Read Utility Settings
                     modSettingsErrorString = "Utility";
@@ -1734,7 +1734,7 @@ namespace MonstrumExtendedSettingsMod
                             References.Player.transform.position = spawnPosition;
                             if (monsterSpawnerTransform != null)
                             {
-                                References.Player.transform.rotation = monsterSpawnerTransform.rotation;
+                                RenderSettings.ambientLight = ConvertColourStringToColour(ModSettings.ambientColour) * ambientIntensityMultiplier;
                             }
                         }
                     }
@@ -3801,6 +3801,7 @@ namespace MonstrumExtendedSettingsMod
             public static float fogDensity;
             public static string fogColour;
             public static string ambientColour;
+            public static float ambientIntensityMultiplier;
             public static bool monsterVisionAffectedByFog;
             public static bool foggyShipAlternativeMode;
             public static bool smokyShip;
