@@ -1734,7 +1734,7 @@ namespace MonstrumExtendedSettingsMod
                             References.Player.transform.position = spawnPosition;
                             if (monsterSpawnerTransform != null)
                             {
-                                RenderSettings.ambientLight = ConvertColourStringToColour(ModSettings.ambientColour) * ambientIntensityMultiplier;
+                                References.Player.transform.rotation = monsterSpawnerTransform.rotation;
                             }
                         }
                     }
@@ -1743,7 +1743,7 @@ namespace MonstrumExtendedSettingsMod
                 //Jelly ambient lighting 2
                 if (UseCustomColour(ModSettings.ambientColour))
                 {
-                    RenderSettings.ambientLight = ConvertColourStringToColour(ModSettings.ambientColour);
+                    RenderSettings.ambientLight = ConvertColourStringToColour(ModSettings.ambientColour) * ambientIntensityMultiplier;
                 }
 
                 if (foggyShip)
