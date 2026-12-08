@@ -1295,7 +1295,7 @@ namespace MonstrumExtendedSettingsMod
                     ambientIntensityMultiplier = new MESMSetting<float>("Ambient Lighting Intensity Multiplier", "Multiplies the intensity of the ambient lighting", 1, false, true).userValue;
 
                     //Custom Skybox Settings
-                    skyboxSelection = new MESMSettingMultipleChoice("Skybox Override", "Sets the skybox to an alternate skybox packaged with MESM", "Default", new string[] { "Default", "Cloudy Green", "Sunshine & Rainbows", "Dark Night" }).userValue;
+                    skyboxSelection = new MESMSettingMultipleChoice("Skybox Override", "Sets the skybox to an alternate skybox packaged with MESM", "Default", new string[] { "Default", "Cloudy Green", "Sunshine & Rainbows", "Dark Night", "Blood Moon" }).userValue;
                     switch (ModSettings.skyboxSelection) 
                     {
                         case "Cloudy Green": 
@@ -1311,6 +1311,11 @@ namespace MonstrumExtendedSettingsMod
                         case "Dark Night":
                         {
                             selectedSkyboxName = "SkyboxBase1Material";
+                            break;
+                        }
+                        case "Blood Moon":
+                        {
+                            selectedSkyboxName = "HellSkyboxMaterial";
                             break;
                         }
                         default:
