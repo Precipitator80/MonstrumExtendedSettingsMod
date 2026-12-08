@@ -46,6 +46,9 @@ namespace MonstrumExtendedSettingsMod
                 // Player Movement Speed
                 On.PlayerMotor.ClampSpeed += new On.PlayerMotor.hook_ClampSpeed(HookPlayerMotorClampSpeed);
 
+                // Player Movement Deceleration
+                //On.PlayerMotor.Start += new On.PlayerMotor.hook_Start(HookPlayerMotorStart);
+
                 // Monster Selection, Seed, Starter Room Location & Wallhacks Mode
                 HookLevelGeneration();
                 On.AudioLibrary.GetNext += new On.AudioLibrary.hook_GetNext(HookAudioLibraryGetNext);
@@ -6725,6 +6728,14 @@ namespace MonstrumExtendedSettingsMod
 
             /*----------------------------------------------------------------------------------------------------*/
             // @PlayerMotor
+            /*
+            private static void HookPlayerMotorStart(On.PlayerMotor.orig_Start orig, PlayerMotor playerMotor)
+            {
+                playerMotor.deceleration = 0f;
+                playerMotor.responsiveness = 1f;
+                orig.Invoke(playerMotor);
+            }
+            */
 
             private static void HookPlayerMotorClampSpeed(On.PlayerMotor.orig_ClampSpeed orig, PlayerMotor playerMotor)
             {
