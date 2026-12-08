@@ -1119,6 +1119,8 @@ namespace MonstrumExtendedSettingsMod
                         Debug.Log("Setting player movement speed multiplier");
                         playerMovementSpeedMultiplier.Add(globalPlayerMovementSpeedMultiplier);
                     }
+                    playerMovementAccelerationSpeed = new MESMSetting<float>("Player Movement Acceleration Speed", "Defines the rate at which the player will reach max speed when moving.", 27.55f, false).userValue;
+                    playerMovementDecelerationSpeed = new MESMSetting<float>("Player Movement Deceleration Speed", "Defines the rate at which the player will slow down when not attempting to move. Only noticable when below 1", 21.83f, false).userValue;
                     customPlayerScale = new MESMSetting<float>("Custom Player Scale", "Change the scale of the player. Hitbox scales alongside this, but not speed. Can make monsters not see the player when they should be able to", 1).userValue;
                     unlockPlayerHead = new MESMSetting<bool>("Unlock Player Head", "Lets the player look up and down by the full 90 degrees instead of being locked to the default 60 degrees", false).userValue;
                     extendedJumpCooldown = new MESMSetting<bool>("Extended Jump Cooldown", "Increases the jump cooldown to stop the player from being able to jump in midair", false).userValue;
@@ -3912,6 +3914,8 @@ namespace MonstrumExtendedSettingsMod
             public static float playerStaminaModeWalkingRecoveryFactor;
             public static float playerStaminaModeStandingRecoveryFactor;
             public static List<float> playerMovementSpeedMultiplier;
+            public static float playerMovementAccelerationSpeed;
+            public static float playerMovementDecelerationSpeed;
             private static float customPlayerScale;
             public static bool unlockPlayerHead;
             public static bool extendedJumpCooldown;
