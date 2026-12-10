@@ -3821,8 +3821,6 @@ namespace MonstrumExtendedSettingsMod
             public static float maxTrapScaleMultiplierIncreaseFromSparkyBuff;
             public static float sparkyElectricTrapBaseLifeTime;
             public static float maxTrapLifeTimeIncreaseFromSparkyBuff;
-
-
             // Gamemode Settings Variables
             public static bool enableMultiplayer;
             private static int numberOfPlayers;
