@@ -46,6 +46,9 @@ namespace MonstrumExtendedSettingsMod
                 // Player Movement Speed
                 On.PlayerMotor.ClampSpeed += new On.PlayerMotor.hook_ClampSpeed(HookPlayerMotorClampSpeed);
 
+                // Player Movement Deceleration
+                On.PlayerMotor.Start += new On.PlayerMotor.hook_Start(HookPlayerMotorStart);
+
                 // Monster Selection, Seed, Starter Room Location & Wallhacks Mode
                 HookLevelGeneration();
                 On.AudioLibrary.GetNext += new On.AudioLibrary.hook_GetNext(HookAudioLibraryGetNext);
@@ -169,6 +172,9 @@ namespace MonstrumExtendedSettingsMod
 
                 // Walkie Talkie Fix
                 HookWalkieTalkie();
+
+                // Custom Skyboxes
+                On.WaterSkyBox.Start += new On.WaterSkyBox.hook_Start(HookWaterSkyboxStart);
 
                 // Monster Compass
                 On.CompassScript.Update += new On.CompassScript.hook_Update(HookCompassScriptUpdate);
@@ -6722,6 +6728,14 @@ namespace MonstrumExtendedSettingsMod
 
             /*----------------------------------------------------------------------------------------------------*/
             // @PlayerMotor
+            
+            private static void HookPlayerMotorStart(On.PlayerMotor.orig_Start orig, PlayerMotor playerMotor)
+            {
+                playerMotor.deceleration = ModSettings.playerMovementDecelerationSpeed;
+                playerMotor.responsiveness = ModSettings.playerMovementAccelerationSpeed;
+                orig.Invoke(playerMotor);
+            }
+            
 
             private static void HookPlayerMotorClampSpeed(On.PlayerMotor.orig_ClampSpeed orig, PlayerMotor playerMotor)
             {
@@ -8708,6 +8722,60 @@ namespace MonstrumExtendedSettingsMod
                         {
                             walkieTalkie.receiveLED.On = false;
                             walkieTalkie.OnEndReceive();
+                        }
+                    }
+                }
+            }
+            /*----------------------------------------------------------------------------------------------------*/
+            // @WaterSkybox
+            public static List<Material> skyboxMaterials;
+
+            private static void HookWaterSkyboxStart(On.WaterSkyBox.orig_Start orig, WaterSkyBox waterSkyBox)
+            {
+                try
+                {
+                    if (skyboxMaterials == null)
+                    {
+                        UnityEngine.Object[] skyboxAssetBundleObjects = Utilities.LoadAssetBundle("skyboxes");
+                        try
+                        {
+                            foreach (UnityEngine.Object skyboxObject in skyboxAssetBundleObjects)
+                            {
+                                Debug.Log("Skybox object from asset bundle is called " + skyboxObject.name + " and has type " + skyboxObject.GetType());
+
+                                try
+                                {
+                                    if (skyboxMaterials == null)
+                                    {
+                                        skyboxMaterials = new List<Material>();
+                                    }
+                                    skyboxMaterials.Add((Material)skyboxObject);
+                                }
+                                catch (Exception e)
+                                {
+                                    Debug.Log("Error while loading Skybox object:\n" + e.ToString());
+                                }
+                            }
+                        }
+                        catch
+                        {
+                            Debug.Log("Error when trying to analyse objects from Skybox Asset Bundle");
+                        }
+                    }
+                }
+                catch
+                {
+                    Debug.Log("Error assigning Skybox Asset Bundle");
+                }
+                if (ModSettings.selectedSkyboxName != "Default")
+                {
+                    foreach (Material skyboxMaterial in skyboxMaterials)
+                    {
+                        if (skyboxMaterial.name == ModSettings.selectedSkyboxName)
+                        {
+                            waterSkyBox.originalMaterial = skyboxMaterial;
+                            RenderSettings.skybox = skyboxMaterial;
+                            Debug.Log("WaterSkybox set to " + skyboxMaterial.name);
                         }
                     }
                 }

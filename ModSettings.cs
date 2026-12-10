@@ -1119,6 +1119,8 @@ namespace MonstrumExtendedSettingsMod
                         Debug.Log("Setting player movement speed multiplier");
                         playerMovementSpeedMultiplier.Add(globalPlayerMovementSpeedMultiplier);
                     }
+                    playerMovementAccelerationSpeed = new MESMSetting<float>("Player Movement Acceleration Speed", "Defines the rate at which the player will reach max speed when moving.", 27.55f, false).userValue;
+                    playerMovementDecelerationSpeed = new MESMSetting<float>("Player Movement Deceleration Speed", "Defines the rate at which the player will slow down when not attempting to move. Only noticable when below 1", 21.83f, false).userValue;
                     customPlayerScale = new MESMSetting<float>("Custom Player Scale", "Change the scale of the player. Hitbox scales alongside this, but not speed. Can make monsters not see the player when they should be able to", 1).userValue;
                     unlockPlayerHead = new MESMSetting<bool>("Unlock Player Head", "Lets the player look up and down by the full 90 degrees instead of being locked to the default 60 degrees", false).userValue;
                     extendedJumpCooldown = new MESMSetting<bool>("Extended Jump Cooldown", "Increases the jump cooldown to stop the player from being able to jump in midair", false).userValue;
@@ -1293,6 +1295,43 @@ namespace MonstrumExtendedSettingsMod
                         ambientColour = ambientColourRSetting.userValue + "," + ambientColourGSetting.userValue + "," + ambientColourBSetting.userValue;
                     }
                     ambientIntensityMultiplier = new MESMSetting<float>("Ambient Lighting Intensity Multiplier", "Multiplies the intensity of the ambient lighting", 1, false, true).userValue;
+
+                    //Custom Skybox Settings
+                    skyboxSelection = new MESMSettingMultipleChoice("Skybox Override", "Sets the skybox to an alternate skybox packaged with MESM", "Default", new string[] { "Default", "Cloudy Green", "Sunshine & Rainbows", "Dark Night", "Blood Dusk", "Hell on Earth" }).userValue;
+                    switch (ModSettings.skyboxSelection) 
+                    {
+                        case "Cloudy Green": 
+                        {
+                            selectedSkyboxName = "GreenSkyboxMaterial";
+                            break;
+                        }
+                        case "Sunshine & Rainbows":
+                        {
+                            selectedSkyboxName = "DaySkyboxMaterial";
+                            break;
+                        }
+                        case "Dark Night":
+                        {
+                            selectedSkyboxName = "SkyboxBase1Material";
+                            break;
+                        }
+                        case "Blood Dusk":
+                        {
+                            selectedSkyboxName = "HellSkyboxMaterial";
+                            break;
+                        }
+                        case "Hell on Earth":
+                        {
+                            selectedSkyboxName = "MagmaSkyboxMaterial";
+                            break;
+                        }
+                        default:
+                        {
+                            selectedSkyboxName = "Default";
+                            break;
+                        }
+                    }
+
 
                     // Read Utility Settings
                     modSettingsErrorString = "Utility";
@@ -3833,6 +3872,8 @@ namespace MonstrumExtendedSettingsMod
             public static string fogColour;
             public static string ambientColour;
             public static float ambientIntensityMultiplier;
+            public static string skyboxSelection;
+            public static string selectedSkyboxName;
             public static bool monsterVisionAffectedByFog;
             public static bool foggyShipAlternativeMode;
             public static bool smokyShip;
@@ -3871,6 +3912,8 @@ namespace MonstrumExtendedSettingsMod
             public static float playerStaminaModeWalkingRecoveryFactor;
             public static float playerStaminaModeStandingRecoveryFactor;
             public static List<float> playerMovementSpeedMultiplier;
+            public static float playerMovementAccelerationSpeed;
+            public static float playerMovementDecelerationSpeed;
             private static float customPlayerScale;
             public static bool unlockPlayerHead;
             public static bool extendedJumpCooldown;
